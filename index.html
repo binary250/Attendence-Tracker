@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Attendance Tracker </title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SPLASH SCREEN -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-logo">📊</div>
+    <h1 class="splash-title">Attendance Tracker Pro</h1>
+    <p class="splash-subtitle">Your Smart Attendance Management Tool</p>
+    <div class="splash-loader"></div>
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">📊</div>
+      <h1>Attendance Tracker Pro</h1>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-target="required">
+        📈 Required Attendance
+      </button>
+      <button class="tab-btn" data-target="loss">
+        📉 Attendance Loss
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- REQUIRED SECTION -->
+    <section id="required" class="tab active">
+      <h2><span class="section-icon">🎯</span>Required Attendance Calculator</h2>
+
+      <div class="current-stats" id="reqStats">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-label">Current Attendance</div>
+            <div class="stat-value large" id="reqCurrentPercent">--%</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Classes Attended</div>
+            <div class="stat-value" id="reqAttendedStat">--</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Total Classes</div>
+            <div class="stat-value" id="reqTotalStat">--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="inputs-grid">
+        <div class="field">
+          <label for="total">📚 Total Classes Held</label>
+          <input id="total" type="number" min="0" placeholder="e.g., 237">
+        </div>
+        <div class="field">
+          <label for="attended">✅ Classes Attended</label>
+          <input id="attended" type="number" min="0" placeholder="e.g., 134">
+        </div>
+        <div class="field">
+          <label for="classesPerDay">📅 Classes per Day</label>
+          <input id="classesPerDay" type="number" min="1" value="5">
+        </div>
+      </div>
+
+      <div class="submode">
+        <button class="submode-btn active" data-sub="req-day">📆 Day-wise</button>
+        <button class="submode-btn" data-sub="req-class">📖 Class-wise</button>
+      </div>
+
+      <div id="req-day" class="subform">
+        <div class="inputs-grid">
+          <div class="field">
+            <label for="workingDays">🗓️ Upcoming Working Days</label>
+            <input id="workingDays" type="number" min="0" placeholder="e.g., 5">
+          </div>
+          <div class="field">
+            <label for="targetDay">🎯 Target Attendance (%)</label>
+            <input id="targetDay" type="number" min="0" max="100" value="75">
+          </div>
+        </div>
+      </div>
+
+      <div id="req-class" class="subform hidden">
+        <div class="inputs-grid">
+          <div class="field">
+            <label for="upcomingClasses">📚 Upcoming Classes</label>
+            <input id="upcomingClasses" type="number" min="0" placeholder="e.g., 25">
+          </div>
+          <div class="field">
+            <label for="targetClass">🎯 Target Attendance (%)</label>
+            <input id="targetClass" type="number" min="0" max="100" value="75">
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="calcRequired" class="btn btn-primary">
+          🧮 Calculate
+        </button>
+        <button id="resetRequired" class="btn btn-secondary">
+          🔄 Reset
+        </button>
+      </div>
+
+      <div id="requiredResult" class="result hidden"></div>
+    </section>
+
+    <!-- LOSS SECTION -->
+    <section id="loss" class="tab hidden">
+      <h2><span class="section-icon">⚠️</span>Attendance Loss Calculator</h2>
+
+      <div class="current-stats" id="lossStats">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-label">Current Attendance</div>
+            <div class="stat-value large" id="lossCurrentPercent">--%</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Classes Attended</div>
+            <div class="stat-value" id="lossAttendedStat">--</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Total Classes</div>
+            <div class="stat-value" id="lossTotalStat">--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="inputs-grid">
+        <div class="field">
+          <label for="totalLoss">📚 Total Classes Held</label>
+          <input id="totalLoss" type="number" min="0" placeholder="e.g., 237">
+        </div>
+        <div class="field">
+          <label for="attendedLoss">✅ Classes Attended</label>
+          <input id="attendedLoss" type="number" min="0" placeholder="e.g., 134">
+        </div>
+        <div class="field">
+          <label for="classesPerDayLoss">📅 Classes per Day</label>
+          <input id="classesPerDayLoss" type="number" min="1" value="5">
+        </div>
+      </div>
+
+      <div class="submode">
+        <button class="submode-btn active" data-sub="loss-day">📆 Day-wise</button>
+        <button class="submode-btn" data-sub="loss-class">📖 Class-wise</button>
+      </div>
+
+      <div id="loss-day" class="subform">
+        <div class="field">
+          <label for="absentDays">❌ Days You Plan to Miss</label>
+          <input id="absentDays" type="number" min="0" placeholder="e.g., 3">
+        </div>
+      </div>
+
+      <div id="loss-class" class="subform hidden">
+        <div class="field">
+          <label for="absentClasses">❌ Classes You Plan to Miss</label>
+          <input id="absentClasses" type="number" min="0" placeholder="e.g., 8">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="calcLoss" class="btn btn-primary">
+          🧮 Calculate
+        </button>
+        <button id="resetLoss" class="btn btn-secondary">
+          🔄 Reset
+        </button>
+      </div>
+
+      <div id="lossResult" class="result hidden"></div>
+    </section>
+
+    <!-- INSTRUCTION CARD -->
+    <section class="instruction-card">
+      <div class="instruction-header">
+        <span class="instruction-icon">📖</span>
+        <h2 class="instruction-title">How to Use This Tracker</h2>
+      </div>
+
+      <div class="instruction-grid">
+        <div class="instruction-item">
+          <div class="instruction-item-header">
+            <span class="instruction-item-icon">📈</span>
+            <span>Required Attendance</span>
+          </div>
+          <p class="instruction-item-text">
+            Calculate how many classes you need to attend to reach your target attendance percentage. Choose day-wise for planning your schedule or class-wise for specific class targets.
+          </p>
+        </div>
+
+        <div class="instruction-item">
+          <div class="instruction-item-header">
+            <span class="instruction-item-icon">📉</span>
+            <span>Attendance Loss</span>
+          </div>
+          <p class="instruction-item-text">
+            Find out how much your attendance will drop if you miss certain days or classes. Plan your leaves strategically to stay above the minimum threshold.
+          </p>
+        </div>
+
+        <div class="instruction-item">
+          <div class="instruction-item-header">
+            <span class="instruction-item-icon">🎯</span>
+            <span>Real-time Updates</span>
+          </div>
+          <p class="instruction-item-text">
+            Your current attendance percentage updates automatically as you type. Color indicators show your status: Green (≥75%), Yellow (60-74%), Red (<60%).
+          </p>
+        </div>
+
+        <div class="instruction-item">
+          <div class="instruction-item-header">
+            <span class="instruction-item-icon">⌨️</span>
+            <span>Quick Calculate</span>
+          </div>
+          <p class="instruction-item-text">
+            Press <strong>Enter</strong> key after filling the form to quickly calculate results. Use the Reset button to clear all fields and start fresh.
+          </p>
+        </div>
+      </div>
+
+      <div class="instruction-tips">
+        <div class="instruction-tips-title">
+          <span>💡</span>
+          <span>Pro Tips</span>
+        </div>
+        <ul class="instruction-tips-list">
+          <li>Always maintain at least 75% attendance to stay safe from academic penalties</li>
+          <li>Use day-wise calculation to plan your entire week or month ahead</li>
+          <li>Check attendance loss before planning any leaves or vacations</li>
+          <li>Update your numbers regularly after each class to track progress</li>
+          <li>The tool shows exactly how many more classes you need - no guesswork!</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Made with 💚 by Attendance Tracker Pro | Helping students stay on track
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
